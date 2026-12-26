@@ -28,6 +28,8 @@ void GameState::getNearbyCollidableTilesOnTileMap(Player &p) {
     }
 }
 
+// https://gamedev.net/tutorials/programming/general-and-gameplay-programming/swept-aabb-collision-detection-and-response-r3084
+
 bool intersectAABB(const SDL_FRect &a, const SDL_FRect &b, glm::vec2 &overlap)
 {
 	const float minXA = a.x;
