@@ -13,4 +13,5 @@ void update(SDLState& state, GameState& gs, const Resources& res, Camera& cam, d
     cam.y = (gs.player.pos.y + TILE_SIZE / 2) - (cam.h / 2); 
     //std::cout << cam.x << " " << cam.y << std::endl;
     state.im.inputState.pressed = state.im.inputState.released = 0; // reset input state
+    state.fs.accumulator -= tickRate;
 }

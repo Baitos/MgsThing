@@ -31,6 +31,9 @@ void input(SDLState& state, GameState& gs) {
             }
             case SDL_EVENT_KEY_DOWN:
             {
+                if (event.key.repeat) { // break key repeat
+                    break;
+                }   
                 if (event.key.scancode == SDL_SCANCODE_F12) {
                     gs.debugMode = !gs.debugMode;
                 }
@@ -56,7 +59,7 @@ void input(SDLState& state, GameState& gs) {
 
     //is.pressed = is.current & ~previous;
     //is.released = previous & ~is.current;
-    std::cout << "current:  " << std::bitset<8>(is.current) << "\npressed:  " << std::bitset<8>(is.pressed) << "\nreleased: " << std::bitset<8>(is.released) << "\n\n";
+    //std::cout << "current:  " << std::bitset<8>(is.current) << "\npressed:  " << std::bitset<8>(is.pressed) << "\nreleased: " << std::bitset<8>(is.released) << "\n\n";
     //state.im.handleInput(state.keys);
 }
 

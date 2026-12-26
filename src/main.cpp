@@ -47,7 +47,6 @@ int main(int argc, char** argv) {
 
         while (state.fs.accumulator >= TICK_RATE) {
             update(state, gs, res, cam, TICK_RATE);
-            state.fs.accumulator -= TICK_RATE;
         }
         
         double alpha = state.fs.accumulator / TICK_RATE; // will be for lerping later
